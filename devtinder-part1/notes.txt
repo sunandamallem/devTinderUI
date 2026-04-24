@@ -1,0 +1,79 @@
+create react appliaction with vite
+1.npm create vite@latest devTinder-web -- --template reacty.
+now its created scafold for us.now devTinder-web project folder is created. inside this
+ndoemodules -src - index.html -package.sjon vite.config.js files are created automatically.
+
+2.how do yopu start vite project.
+any time u go into any react or node project u wil find in package.json file ->scripts over gere
+it have dev,
+"scripts": {
+"dev": "vite",
+"build": "vite build",
+"lint": "eslint .",
+"preview": "vite preview"
+},
+
+this project installed vite but we have not installed any npm packages inside this if i hit npm run dev it says command not found vite.
+
+so install npm install
+now run - npm run dev.
+
+it has started project on thsi url
+➜ Local: http://localhost:5174/ goto browesr and hit enter now we can see react app opened in chrome browser.we wil user this scaffold and start building a devTinderapplication.lets remove
+
+main.jsx is main entry point
+in app.jsx ii wil build everything
+
+removed app.css,removed assets folder ,in app.jsx removed all imports and content
+
+now i have basic Hello wrold react application. before i start applcaition
+let s initialise git
+1.git init  - it wil be easy for us to push code on to git hub account .it already has git ignore file.now our git project is ready.lets do our first commit.
+2.created a vite+react project.
+3.removed unnecessary code.
+4.h+created helloworld app.
+5.we wil be using daisy UI and tailwind.
+
+goto taiwind css url ->framework guides -> goto vite -> it gives idea of how do u setup tailwind setup in ur project
+1.npm install tailwindcss @tailwindcss/vite
+2.Add the @tailwindcss/vite plugin to your Vite configuration.
+vite.config.ts
+
+import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
+export default defineConfig({
+  plugins: [
+    tailwindcss(),
+  ],
+})
+
+3.Import Tailwind CSS
+Add an @import to your CSS file that imports Tailwind CSS. 
+@import "tailwindcss";
+
+4.Run your build process with npm run dev or whatever command is configured in your package.json file.
+npm run dev
+
+5.Make sure your compiled CSS is included in the <head> (your framework might handle this for you), then start using Tailwind’s utility classes to style your content.
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="/src/style.css" rel="stylesheet">
+</head>
+<body>
+  <h1 class="text-3xl font-bold underline">
+    Hello world!
+  </h1>
+</body>
+</html>
+
+1.now wil also indtall daisyui -tailwindcss library.
+
+lets test daisy UI is working or not .lets see how do you use components in  ur application.lets use navbar compoent from daisy Ui.
+
+copy componenet ->Navbar jsx code into app.jsx file.
+windows key + . ist the short cut 
+
+lets commit code s
