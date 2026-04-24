@@ -1,0 +1,32 @@
+create react appliaction with vite
+1.npm create vite@latest devTinder-web -- --template reacty.
+now its created scafold for us.now devTinder-web project folder is created. inside this
+ndoemodules -src - index.html -package.sjon vite.config.js files are created automatically.
+
+2.how do yopu start vite project.
+any time u go into any react or node project u wil find in package.json file ->scripts over gere
+it have dev,
+"scripts": {
+"dev": "vite",
+"build": "vite build",
+"lint": "eslint .",
+"preview": "vite preview"
+},
+
+this project installed vite but we have not installed any npm packages inside this if i hit npm run dev it says command not found vite.
+
+so install npm install
+now run - npm run dev.
+
+it has started project on thsi url
+➜ Local: http://localhost:5174/ goto browesr and hit enter now we can see react app opened in chrome browser.we wil user this scaffold and start building a devTinderapplication.lets remove
+
+main.jsx is main entry point
+in app.jsx ii wil build everything
+
+removed app.css,removed assets folder ,in app.jsx removed all imports and content
+
+now i have basic Hello wrold react application. before i start applcaition
+let s initialise git
+1.git init  - it wil be easy for us to push code on to git hub account .it already has git ignore file.now our git project is ready.lets do our first commit.
+2.
