@@ -76,4 +76,201 @@ lets test daisy UI is working or not .lets see how do you use components in  ur 
 copy componenet ->Navbar jsx code into app.jsx file.
 windows key + . ist the short cut 
 
-lets commit code s
+lets commit code coomited name is tailwind+ daisyui
+
+now we cannot write entire code in aapp.js files.so we will start writing components.when u are writing code dont write everything in single file.always try to follow component.lest cerate separate component for NavBar.jsx.
+
+write rafce short cut to create a component and press tab .now cut from app.js nav bar code alt+x and past ein navbar.js file
+import NavBar from "./NavBar"
+
+in node js we were using require() bcoz it is module js .now in react we are using ES module so we write as 
+import NavBar from "./NavBar";
+same for export also instead of doing module.export in nodejs for module js we write export default NavBar.if i save and goback to appilaction we should  see navbar
+
+we will now setup routing in .everything in application canot be hosted in home page. so we need seperate route may be slash  
+/login 
+/signup
+/profile 
+/user 
+/connections
+
+we need differnt types of routes.now we will see how we can add routing to our applciation.for adding routing we use package known as react-router
+1.1. Install React Router
+npm install react-router-dom
+=================================================================================================
+2.2. Wrap your app with BrowserRouter
+In main.jsx (Vite) or index.js (CRA):
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+====================================================================================================
+3.3. Create routes in App.jsx
+import { Routes, Route } from "react-router-dom";
+
+function Home() {
+  return <h1>Home Page 🏠</h1>;
+}
+
+function About() {
+  return <h1>About Page ℹ️</h1>;
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+    </Routes>
+  );
+}
+
+export default App;
+================================================================================================
+4. Add navigation links:
+=====================
+Use Link instead of <a>:
+
+import { Link } from "react-router-dom";
+
+function Navbar() {
+  return (
+    <nav className="flex gap-4 p-4">
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
+    </nav>
+  );
+}
+
+export default Navbar;
+
+wil taching another of using routing components
+
+in my application i have done below steps:
+================================================
+npm install react-router-dom.
+
+now lets see howdo u cerate route in different paths in ur application.
+
+1.routing can be created in router level of ur application .i wil be doing routing in my app.jsx file.first create BriowserRouter. its imported from my browserRouter in app.jsx file
+
+import { useState } from "react";
+import { BrowserRouter } from "react-router-dom";
+import NavBar from "./NavBar";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <BrowserRouter>
+        <NavBar />
+      </BrowserRouter>
+    </>
+  );
+}
+
+export default App;
+=============================================================================
+Inside ur Browser Router u have to give base name.
+return (
+    <>
+      <BrowserRouter basename ="/">
+        <NavBar />
+      </BrowserRouter>
+    </>
+  );
+
+basename ="/" is the base path .all routing inside it wil work relative to this right if iw rite here as /app .then entire application evrything wil start with 
+/app /signup 
+/app/login 
+/app/profile 
+/app/connections like this .
+
+i dont want anything to prepend in my route so base name is / 
+now i wil cerate multiple routes inside my browser router
+import { BrowserRouter,Routes } from "react-router-dom";
+return (
+    <>
+       <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<div>Base page</div>}></Route>
+          <Route path="/login" element={<div>Login page</div>}></Route>
+          <Route path="/test" element={<div>Test page</div>}></Route>
+        </Routes>
+      </BrowserRouter>
+      <Navbar />
+    </>
+  );
+
+This Routes component is basically like a wrapoper for different routes.inside my routes i can create small small single routes.evrything wil be imported from my react-router-dom.
+
+http://localhost:5173/login -i i type this ,login page will open 
+http://localhost:5173/test - test page 
+http://localhost:5173/ - base page
+
+
+let me tel u good way of craeting routing ,routing is important it impacts SEO .suppose u have called /login .u will naviage to login.what i personally do is .
+lets do basic design for component design for our application 
+
+we wil create first body component 
+Body 
+ -NabBar 
+  Route=/ => Feed
+  Route = /login => Login 
+  Route = /connections =>Connections 
+  Route = /profile =>Profile 
+
+  Now i will create basic route Body/jsx .create this new file.
+
+  return (
+    <>
+      <BrowserRouter basename="/">
+        <Routes>
+          <Route path="/" element={<Body />}></Route>
+        </Routes>
+      </BrowserRouter>
+      <NavBar />
+    </>
+  );
+
+  inside <body/> component i wil render my navbar 
+  <Body > 
+  <NabBar />
+  </Body>
+
+
+now i will create children routes.how do u create children routes
+
+ <Routes>
+          <Route path="/" element={<Body />}>
+            <Route path="/login" element={<Login />}></Route>
+            <Route path="/profile" element={<Profile />}></Route>
+          </Route>
+        </Routes>
+u have added Login and Profile component inside <body compoennt but u have not added in the code u have only create route.so parent shouldrender these chidlred's.so in my bodycompoent i will create an outlet.
+
+Outlet comes from react-router-dom.
+
+import React from "react";
+import NavBar from "./NavBar";
+import { Outlet } from "react-router-dom";
+
+const Body = () => {
+  return (
+    <div>
+      <NavBar />
+      <Outlet />
+    </div>
+  );
+};
+
+export default Body;
+This says any children routes of the body will render over here

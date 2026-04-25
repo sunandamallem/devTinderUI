@@ -1,0 +1,148 @@
+continue building our front end for devtinder.
+
+lets create login page.goto Tailwind
+createad login page 
+=======================
+import React from "react";
+
+const Login = () => {
+  return (
+    <div className="flex justify-center my-10">
+      <div className="card bg-base-200 w-96 shadow-sm">
+        <div className="card-body">
+          <h2 className="card-title justify-center">Login</h2>
+          <div className="form-control w-full max-w-xs py-4">
+            <fieldset className="fieldset pb-6">
+              <legend className="fieldset-legend ">Email ID</legend>
+              <input
+                type="text"
+                className="input  w-full max-w-xs py-3"
+                placeholder="Enter EmailID"
+              />
+            </fieldset>
+            <fieldset className="fieldset ">
+              <legend className="fieldset-legend ">Password</legend>
+              <input
+                type="text"
+                className="input  w-full max-w-xs"
+                placeholder="Enter Password"
+              />
+            </fieldset>
+          </div>
+          <div className="card-actions justify-center">
+            <button className="btn btn-primary">Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
+==========================================================================================
+now i will create a state in login page
+  const [emailId, setEmailId] = useState("");
+  const [password, setPassword] = useState("");
+
+now i wil attach these state variables to the input boxes
+
+value={emailId}
+ value={password}.
+ =======================================================================
+   <input
+                type="text"
+                value={emailId}
+                onChange={(e) => setEmailId(e.target.value)}
+                className="input  w-full max-w-xs py-3"
+                placeholder="Enter EmailID"
+              />
+              {emailId}
+            </fieldset>
+            <fieldset className="fieldset ">
+              <legend className="fieldset-legend ">Password</legend>
+              <input
+                type="text"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="input  w-full max-w-xs"
+                placeholder="Enter Password"
+              />
+================================================================================================================
+attach handle login function inside button
+<div className="card-actions justify-center">
+            <button className="btn btn-primary" onClick={handleLogin}>
+              Login
+            </button>
+          </div>       
+
+now i clikced on login button see network tab i got CORS error what is this cors error.thuis is basically an error which happens.suppose if u are making an API call from X domain to Y domain i.e from http://localhost:5134/login to http://localhost:7777/
+
+IP or localhost -hostname this is same in both 
+5134 - port 
+7777 -port 
+both origins are differrnt  due to secutiry reason browser will not allow CORS orgin requests       
+
+i can handle this CORS error at my API level.i an bypass CORS in the API code.
+we will be using one importtant package.it gives u a middleware.
+
+npm install cors in ur node backend application application
+
+in app.js 
+const cors = require("cors");
+app.use(cors()); 
+
+add these lines in app.js backed code now it wil stop giving CORS error.
+now let us just check one more thing .in my API in see set-cookie - am getting this token back but if i goto application ->cookie i dont see any cookies over here.i have got the response from th ebackend.answer is insecure networks.suppose if u are not onthe same domain,if u are not using https ,axios,browser doesnot allow your cookies to be set inside your browser.ur cookies will never set if ur are not using https .
+
+this is very important step,if u are running ur application on the same domain on production,exact same code wil absolutly work.but here code is not working .so we wil have to whitelist our domain names.
+
+when u are sending the CORS when u are using CORS middleware in backend in app.js file. in this cors u can send some configirations and some options over here
+
+backend app.js file:
+=====================
+app.use(cors(
+  origin:"http://localhost:5173"
+));
+
+origin :""  should tel u from where frontend is coming from .only backend should know where ur frontend is hosted.origin:"http://localhost:5173" means even if iam  on http also not in https i can stil send the cookies.this is called whitelisting domain.. i can receive data and everything is safe on the netwrok.
+
+i have added this 
+backend app.js file:
+=====================
+app.use(cors(
+  origin:"http://localhost:5173",
+  credentials:true
+));
+ in backend this is added.now try to login in front end but still i canot not see cookies in devtools application tab..when u login u should get the token in ur cookies .we are not getting this token in the cookie over hre.why am not getting token in the cookies.
+
+ when ever u are making AXIOS call .
+ AXIOS.post u also have to pass one more configuration
+
+ remember 2 things cookies should be present in the application tab and send configuration in axios call.
+
+ In front end code axios post call ,
+ devTinder-web/src/Login.jsx
+   const handleLogin = async () => {
+    try {
+      const res = await axios.post("http://localhost:7777/login", {
+        emailId,
+        password,
+      });
+    } catch (err) {}
+  };
+
+  this wil send the data which doesnt have configurations which sending data so cookie wil not send in the applciation tab.i should basically get the token.when u login u should get the token in ur cookies.we are not getting this token in cookies over here u have to pass one more configuration i.e withCrdentails:true  in front end code
+
+ const handleLogin = async () => {
+    try {
+      const res = await axios.post("http://localhost:7777/login", {
+        emailId,
+        password,
+      },{
+        withCrdentials :true
+      });
+    } catch (err) {}
+  };
+
+Now everything wil work smoothly.now refresht eh page and check token is added in the cookies in applciation tab.
+Now am getting token in cookies. in application tab ->cookies with this token i can get the token into the front end app. for every API call u have to set this
