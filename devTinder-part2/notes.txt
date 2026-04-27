@@ -145,4 +145,157 @@ app.use(cors(
   };
 
 Now everything wil work smoothly.now refresht eh page and check token is added in the cookies in applciation tab.
-Now am getting token in cookies. in application tab ->cookies with this token i can get the token into the front end app. for every API call u have to set this
+Now am getting token in cookies. in application tab ->cookies with this token i can get the token into the front end app. for every API call u have to set this.
+
+once i login i will take it tothe feed page.we will create feed. iwi ll show u once u logged in how u wul redirect to the dashboard and how u can save data in redux store.we wil instal redux and store this data into redux store.
+
+we will install 2 packages 
+npm install @reduxjs/toolkit react-redux.
+
+inside src folder create -utils folder.create appStore.js file 
+to create store apps 
+
+appStore.js:
+================
+when u configure store ,it takes an object
+import {configureStore} from "@reduxjs/toolkit";
+const appStore = configureStore({});
+
+i wil coinfigure store with reduceer.
+appStore.js:
+==============
+import {configureStore} from "@reduxjs/toolkit";
+const appStore = configureStore({
+  reducer:{}
+});
+
+this is how we configure a store.now once u crated store, u have to provide this store to ur application.so application can u use this store u have to provide it.
+
+How to do u provide?
+Gotot root of the appliation i.e app.js file. i will warp all the things 
+import {Provider} from "react-redux"
+<Provider></Provider>
+
+import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import NavBar from "./NavBar";
+import Body from "./Body";
+import Login from "./Login";
+import Profile from "./Profile";
+import { Provider } from "react-redux";
+import appStore from "./utils/appStore";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <Provider store={appStore}>
+        <BrowserRouter basename="/">
+          <Routes>
+            <Route path="/" element={<Body />}>
+              <Route path="/login" element={<Login />}></Route>
+              <Route path="/profile" element={<Profile />}></Route>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </Provider>
+    </>
+  );
+}
+
+export default App;
+
+store={appStore} . now i can access anywhere in my application, inside any component whereever i wish .thisis central store ur store consists os slices .i.e app.js is central store.
+
+create file userSlice.js:
+==================================
+import { createSlice } from "@redux/toolkit";
+const userSlice = createSlice({
+  name: "user",
+  initialState: null,
+  reducers: {
+    addUser: (state, action) => {
+      return action.payload
+    },
+  },
+});
+
+here u wil get access to action and state. whatever data wil get in assUser recucer it wil set to userSlice.
+import { createSlice } from "@redux/toolkit";
+const userSlice = createSlice({
+  name: "user",
+  initialState: null,
+  reducers: {
+    addUser: (state, action) => {
+      return action.payload;
+    },
+    removeUser: (state, action) => {
+      return action.payload;
+    },
+  },
+});
+
+export default userSlice.reducer;
+
+now how do you export ur actions?
+export const {} = userSlice.actions.
+
+now i wil extract my actions .what arethe actions?
+see here addUser ,removeUser  
+
+Till now i have setup store,provider,my slice,actions and reducer, last step is to add this slice to my appstore. console.log(res.data);
+============================================================================================================
+nowi got the data now
+
+now i have to store this  data in the store.how wil u store?
+to store the data i have to use dispatch in the api where data is passing .
+
+how do you add data to redux store? 
+u basically dispatch an action
+in login.js file here am doing post call so 
+import { useDispatch } from "react-redux";
+
+const dispatch = useDispatch(); // this is a hook 
+
+now u can dispatch (pass) an action 
+dispatch(addUser()) -pass this data to addUser reducer
+
+in this addUser function i can pass the data
+dispatch(addUser(res.data)).
+
+like this u wil send data to store.
+suppose user is loggedinn can i show photo of how would u do that lets build that feature.Goto navbar.
+
+useselector is used to subscribe to the store, in store am subscribed to the user 
+const user = useSelector(store) =>store.user
+
+when user is not loggedin,there is no point in image over here.
+added condition over here.
+ {user && (
+              <div className="w-10 rounded-full">
+                <img
+                  alt="Tailwind CSS Navbar component"
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                />
+              </div>
+            )}
+
+  {user && (
+              <div className="w-10 rounded-full">
+                <img alt="Tailwind CSS Navbar component" src={user.photoUrl} />
+              </div>
+            )}
+
+2.under utils folder create constants.js file and add bas eurl .
+export const BASE_URL = "http://localhost:7777";
+
+in login.jsx.added this 
+import { BASE_URL } from "./utils/constants";
+  const res = await axios.post(
+        BASE_URL + "/login",
+        {})
+
+
+3.Now we will do code refactoring:
+lets keep all components inside  component folder

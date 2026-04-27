@@ -1,0 +1,17 @@
+If i refresh the page, iw illjust logout.In application i already have a token with me.if i refresh the page, i should nt be logged out out.
+
+2.If i refresh my page, i already have token with me why am logging out again anad again i should not be logged out .bcoz when i refresh the page,redux store wil refresh,everything refreshes .u have token and u stil be logged in. lets go to the feature.
+
+3.our root of the application is app.js everything is happenning inside my body.when my body component wil load.as soon as my body component i wil check whether my token is present or not.
+
+4.if the token is present then i would try to get the token of the user.,user wil logout only when the cookies expire.i can anytime make an API call and it can get me the data of the profile.
+
+5.in my body as soon as page wil load i will call a function fetchUser this wil fetch me profile of user. i wil make an api call of profile/view
+
+const fetchUser = async() =>{
+const user = await axios.get()
+}
+
+as soon as page was loaded we make an api cal to profile view api .if u remove <strictMode>  </strictMode> in main.jsx then api wil not call 2 times butin production u can keep thos code as it is and it wil make one API call.but in dev mode when we running it .it makes 2 api calls just to re-verify the rendenring
+
+6.to edit user,lets create edit profile page
